@@ -25,6 +25,10 @@ class Book extends Model
         'company_id',
     ];
 
+    protected $casts = [
+        'created_date' => 'date:Y-m-d',
+    ];
+
     public function author(): BelongsTo
     {
         return $this->belongsTo(Author::class);

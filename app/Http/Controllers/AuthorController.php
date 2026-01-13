@@ -100,7 +100,7 @@ class AuthorController extends Controller
     {
         $search = \request()->input('search');
 
-        $query = Author::query();
+        $query = Author::query()->where('active', true);
         if (!empty($search)) {
             $query
                 ->where('first_name', 'like', '%' . $search . '%')
